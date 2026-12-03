@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIMarispo - Apresentação da marca</title>
+<meta name="description" content="Arquitetura e instalações complementares">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BIMarispo - Apresentação da marca">
+<meta property="og:description" content="Arquitetura e instalações complementares">
+<meta property="og:url" content="https://flaviomaxs.github.io/bimarispo/">
+<meta property="og:image" content="https://flaviomaxs.github.io/bimarispo/bimarispo-avatar-circulo-1000.png">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<meta name="theme-color" content="#1D2730">
+<link rel="icon" href="bimarispo-avatar-circulo-1000.png">
+<link rel="apple-touch-icon" href="bimarispo-avatar-circulo-1000.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#1D2730;overflow:hidden;touch-action:manipulation;font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#EFE3DA}
+canvas{position:fixed;inset:0}
+/* #stage = area segura 1920x1080 do texto; o 3D, flash, HUD e inicio ocupam a tela toda */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;pointer-events:none}
+#txt{position:absolute;inset:0;pointer-events:none}
+.t{position:absolute;opacity:0;white-space:nowrap;will-change:transform,opacity}
+.c{left:0;right:0;text-align:center}
+#name{top:800px;font-size:150px;font-weight:800;letter-spacing:-.03em;text-shadow:0 8px 40px rgba(10,16,20,.6)}
+#name span{display:inline-block}
+.b,.cw i{color:#B85C38;font-style:normal}
+#arq{top:380px;font-size:300px;font-weight:900;letter-spacing:-.04em;line-height:1}
+#inst{left:110px;top:760px;font-size:120px;font-weight:900;letter-spacing:-.03em;line-height:1;text-shadow:0 8px 40px rgba(10,16,20,.6)}
+.cw{top:440px;font-size:160px;font-weight:900;letter-spacing:-.04em;line-height:1;text-shadow:0 0 30px rgba(10,16,20,.8),0 8px 50px rgba(10,16,20,.7)}
+#final{left:0;top:0;width:1920px;height:1080px}
+#final svg{position:absolute;left:720px;top:300px;width:480px;height:480px}
+#fname{top:650px;font-size:120px;font-weight:800;letter-spacing:-.03em}
+#ftag{top:810px;font-size:28px;font-weight:500;letter-spacing:.42em;color:#B85C38}
+#flash{position:fixed;inset:0;background:#EFE3DA;opacity:0;pointer-events:none}
+/* tamanhos em vmin = mesmos px de antes numa tela 16:9, com piso legivel no celular */
+#hud{position:fixed;inset:0;pointer-events:none;font-size:max(9px,1.67vmin);font-weight:500;letter-spacing:.28em;color:rgba(239,227,218,.7);opacity:0}
+#hud div{position:absolute}
+#hTL{left:5.56vmin;top:4.63vmin}#hTR{right:5.56vmin;top:4.63vmin}#hBL{left:5.56vmin;bottom:4.63vmin}#hBR{right:5.56vmin;bottom:4.63vmin}
+#hBar{left:0;bottom:0;height:max(2px,.37vmin);background:#B85C38}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;padding:0 6vw;text-align:center;background:rgba(29,39,48,.88);cursor:pointer;z-index:9}
+#start h1{margin:0;font-size:max(22px,5.9vmin);font-weight:800;letter-spacing:.12em}
+#start p{margin:0;font-size:max(11px,2vmin);letter-spacing:.3em;line-height:1.8;color:#B85C38}
+@media (pointer:coarse){.kb{display:none}}
+/* retrato: a assinatura quebra em duas linhas para nao ficar minuscula */
+@media (max-aspect-ratio:1/1){#ftag{font-size:56px;white-space:normal;left:120px;right:120px;line-height:1.6}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="txt">
+    <div id="name" class="t c"></div>
+    <div id="arq" class="t c">ARQUITETURA</div>
+    <div id="inst" class="t">INSTALAÇÕES<br><span class="b">COMPLEMENTARES</span></div>
+    <div class="t c cw">ARQUITETURA<i>.</i></div>
+    <div class="t c cw">INSTALAÇÕES<i>.</i></div>
+    <div class="t c cw">COMPLEMENTARES<i>.</i></div>
+    <div class="t c cw" style="font-size:200px">BIMarispo</div>
+    <div id="final" class="t"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img"><title>BIMarispo</title><circle cx="60" cy="60" r="60" fill="#2B3A45"/><path fill="#B85C38" fill-rule="evenodd" d="M33 22 H82 V54 H88 V98 H33 Z M46 35 H69 V54 H46 Z M46 67 H75 V85 H46 Z"/><rect x="50" y="53" width="10" height="15" fill="#EFE3DA"/><path d="M50 67 V77 A10 10 0 0 0 60 67" fill="none" stroke="#EFE3DA" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="fname" class="t c"><span class="b">BIM</span>arispo</div>
+    <div id="ftag" class="t c">ARQUITETURA E INSTALAÇÕES COMPLEMENTARES</div>
+  </div>
+</div>
+<div id="flash"></div>
+<div id="hud"><div id="hTL">BIMARISPO</div><div id="hTR"></div><div id="hBL"></div><div id="hBR"></div><div id="hBar"></div></div>
+<div id="start"><h1>CLIQUE PARA INICIAR</h1><p>SOM LIGADO &nbsp;/&nbsp; 30 S &nbsp;/&nbsp; 120 BPM<span class="kb"> &nbsp;/&nbsp; F = TELA CHEIA</span></p></div>
+
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {AfterimagePass} from 'three/addons/postprocessing/AfterimagePass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RGBShiftShader} from 'three/addons/shaders/RGBShiftShader.js';
+
+// 120 BPM: batida = 0,5 s, compasso = 2 s. Tudo e funcao do tempo t (0-30).
+const W=1920,H=1080,S=0.1,WALL_H=1;
+let VW=W,VH=H,VS=1; // tamanho da janela e escala da area 1920x1080, atualizados em fit()
+const C={bg:0x1D2730,slate:0x2B3A45,terra:0xB85C38,cream:0xEFE3DA,minor:0x2E3D49};
+
+// ---------- easing / tempo
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const lerpV=(a,b,x)=>a.map((v,i)=>lerp(v,b[i],x));
+const frac=x=>x-Math.floor(x);
+const eOut=x=>x>=1?1:1-Math.pow(2,-10*x);
+const eIn=x=>x*x*x;
+const eInOut=x=>x<=0?0:x>=1?1:x<.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2;
+const eBack=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const beatPulse=(t,k=8)=>Math.exp(-k*frac(t*2));
+const hit=(t,c,a,k=5)=>t>=c?a*Math.exp(-(t-c)*k):0;
+const sph=(r,pol,az,c=[0,0,0])=>[c[0]+r*Math.sin(pol)*Math.sin(az),c[1]+r*Math.cos(pol),c[2]+r*Math.sin(pol)*Math.cos(az)];
+
+// ---------- three
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H);document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(C.bg);scene.fog=new THREE.Fog(C.bg,40,110);
+const camera=new THREE.PerspectiveCamera(45,W/H,.05,400);
+scene.add(new THREE.HemisphereLight(C.cream,C.bg,1.6));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(8,18,12);scene.add(sun);
+
+const composer=new EffectComposer(renderer);composer.setPixelRatio(1);composer.setSize(W,H);
+composer.addPass(new RenderPass(scene,camera));
+const after=new AfterimagePass(.5);composer.addPass(after);
+const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.45,.5,.82);composer.addPass(bloom);
+const rgb=new ShaderPass(RGBShiftShader);composer.addPass(rgb);
+composer.addPass(new OutputPass());
+const setDamp=v=>{if(after.uniforms?.damp)after.uniforms.damp.value=v;else after.damp=v;};
+
+// ---------- geometria do logo (coordenadas do SVG 120x120, centro 60,60)
+const OUTER=[[33,22],[82,22],[82,54],[88,54],[88,98],[33,98]];
+// os dois comodos unidos pelo vao da porta (rect 50-60 x 53-68 do SVG)
+const HOLE=[[46,35],[69,35],[69,54],[60,54],[60,67],[75,67],[75,85],[46,85],[46,67],[50,67],[50,54],[46,54]];
+const v2=([x,y])=>new THREE.Vector2((x-60)*S,(60-y)*S);
+const v3=([x,y],h=0)=>new THREE.Vector3((x-60)*S,h,(y-60)*S);
+const lineMat=(color,opacity=1)=>new THREE.LineBasicMaterial({color,transparent:true,opacity});
+const flat=g=>g.rotateX(-Math.PI/2);
+const segs=(...loops)=>{const p=[];for(const L of loops)L.forEach((a,i)=>p.push(v3(a,.02),v3(L[(i+1)%L.length],.02)));return new THREE.BufferGeometry().setFromPoints(p);};
+
+// grade CAD
+const grid=new THREE.Group();grid.position.y=-.02;scene.add(grid);
+{const N=60,mi=[],ma=[];for(let i=-N;i<=N;i++){const a=i%5?mi:ma;a.push(new THREE.Vector3(i,0,-N),new THREE.Vector3(i,0,N),new THREE.Vector3(-N,0,i),new THREE.Vector3(N,0,i));} // 60: cobre a tela em retrato vista de cima
+ grid.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(mi),lineMat(C.minor,.9)));
+ grid.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ma),lineMat(C.terra,.35)));}
+const axes=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-100,0,0),new THREE.Vector3(100,0,0),new THREE.Vector3(0,0,-100),new THREE.Vector3(0,0,100)]),lineMat(C.cream,.35));
+axes.position.y=-.015;scene.add(axes);
+
+// logo 3D em camadas: disco, anel, paredes (com porta), planta (linhas, soleira, arco)
+const logo=new THREE.Group();scene.add(logo);
+const disk=new THREE.Mesh(flat(new THREE.CircleGeometry(6,128)),new THREE.MeshBasicMaterial({color:C.slate,transparent:true,opacity:0}));
+logo.add(disk);
+const ringPts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;ringPts.push(new THREE.Vector3(Math.sin(a)*6,.01,-Math.cos(a)*6));}
+const ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),lineMat(C.cream,.6));logo.add(ring);
+const plan=new THREE.LineSegments(segs(OUTER,HOLE),lineMat(C.cream,.9));logo.add(plan);
+const PLAN_SEGS=OUTER.length+HOLE.length;
+const sill=new THREE.Mesh(flat(new THREE.PlaneGeometry(1,1.5)),new THREE.MeshBasicMaterial({color:C.cream}));
+sill.position.x=-.5;sill.position.z=.05;logo.add(sill);
+const walls=new THREE.Group();logo.add(walls);
+const wShape=new THREE.Shape(OUTER.map(v2));wShape.holes.push(new THREE.Path(HOLE.map(v2)));
+const wGeo=flat(new THREE.ExtrudeGeometry(wShape,{depth:WALL_H,bevelEnabled:false}));
+walls.add(new THREE.Mesh(wGeo,new THREE.MeshStandardMaterial({color:C.terra,roughness:.7})));
+const wEdges=new THREE.LineSegments(new THREE.EdgesGeometry(wGeo),lineMat(C.cream,.5));walls.add(wEdges);
+const door=new THREE.Group();door.position.set(-1,0,.7);walls.add(door); // dobradica em (50,67)
+door.add(new THREE.Mesh(new THREE.BoxGeometry(1,WALL_H*.92,.21).translate(.5,WALL_H*.46,0),new THREE.MeshStandardMaterial({color:C.cream,roughness:.5})));
+const arcPts=[];for(let i=0;i<=24;i++){const a=(1-i/24)*Math.PI/2;arcPts.push(new THREE.Vector3(-1+Math.sin(a),.02,.7+Math.cos(a)));}
+const arc=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts),48,.105,6,false),new THREE.MeshBasicMaterial({color:C.cream}));
+logo.add(arc);
+
+// ---------- estado do logo derivado de t
+function wallsH(t){
+  if(t<10)return eBack(prog(t,2,2.8));
+  if(t<16)return 1+1.5*[10,12,14].reduce((s,a)=>s+eBack(prog(t,a,a+.4)),0); // B vira torre, um degrau por compasso
+  if(t<26)return lerp(5.5,1,eOut(prog(t,16,16.3)))+(t>=16.3?.2*beatPulse(t,10):0); // pulsa no bumbo
+  if(t<27.5)return eBack(prog(t,26.3,26.9));
+  return lerp(1,.01,eInOut(prog(t,27.5,28)));
+}
+function updateLogo(t){
+  const fade=t>=27.5?1-prog(t,27.5,28):1,w=wallsH(t);
+  const ex=t<16?eIn(prog(t,15,16)):1-eOut(prog(t,16,16.45)); // vista explodida 15-16, fecha no drop
+  ring.geometry.setDrawRange(0,Math.floor(prog(t,.5,1.5)*129));ring.material.opacity=.6*fade;
+  plan.geometry.setDrawRange(0,Math.floor(prog(t,1,1.9)*PLAN_SEGS)*2);plan.material.opacity=.9*fade;
+  disk.material.opacity=prog(t,1.5,2);
+  sill.visible=t>=1.5;
+  walls.visible=w>.001;walls.scale.y=Math.max(w,.001);wEdges.material.opacity=.5*fade;
+  const open=eOut(prog(t,3.5,4));
+  door.rotation.y=-Math.PI/2*open;
+  arc.geometry.setDrawRange(0,Math.floor(open*48)*6*6);arc.visible=open>0;
+  const top=(3+w*WALL_H)*ex;
+  disk.position.y=-.01-2*ex;ring.position.y=-ex;walls.position.y=1.5*ex;
+  plan.position.y=arc.position.y=top;sill.position.y=.004+top;
+  return w;
+}
+
+// ---------- texto
+const $=id=>document.getElementById(id);
+const nameEl=$('name');
+'BIMarispo'.split('').forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;if(i<3)s.className='b';nameEl.append(s);});
+const NAME=[...nameEl.children];
+const TXT=[...document.querySelectorAll('.t')];
+const CW=[...document.querySelectorAll('.cw')];
+const show=(el,o,tf='',f='')=>{el.style.opacity=o;el.style.transform=tf;el.style.filter=f;};
+function word(el,t,a,b,mode){
+  if(t<a||t>=b)return;
+  const i=eOut(prog(t,a,a+.3)),o=prog(t,b-.12,b);
+  const tf=mode==='scale'?`scale(${lerp(1.5,1,i)})`:mode==='left'?`translateX(${lerp(-260,0,i)}px)`:`translateY(${lerp(90,0,i)}px)`;
+  show(el,clamp(i*1.6)*(1-o),tf,i<.98?`blur(${(1-i)*14}px)`:'');
+}
+
+// ---------- camera
+let T=0,shakeA=0;
+function cam(p,g,up=[0,1,0]){
+  const k=shakeA;
+  camera.position.set(p[0]+k*Math.sin(T*91.3),p[1]+k*Math.sin(T*77.1+1),p[2]+k*Math.sin(T*63.7+2));
+  camera.up.set(...up);camera.lookAt(...g);
+}
+
+// ---------- cenas
+function sIntro(t){
+  const gs=Math.max(.001,Math.min(1,(Math.floor(t*2)+eOut(clamp(frac(t*2)*2.5)))/4));
+  grid.scale.set(gs,1,gs);axes.scale.setScalar(Math.max(.001,eOut(prog(t,0,.4))));
+  updateLogo(t);
+  const e=eOut(t/2),a=lerp(.5,0,e);
+  cam([0,lerp(42,30,e),0],[0,0,0],[Math.sin(a),0,-Math.cos(a)]);
+}
+function sBirth(t){
+  updateLogo(t);
+  const e=eInOut(prog(t,2,5)),drift=Math.max(0,t-5)*.15;
+  let p=sph(lerp(30,14,e),lerp(.02,1.05,e),lerp(0,Math.PI*2+.35,e)+drift),g=[0,-2.2*e,0]; // logo na metade de cima, nome embaixo
+  if(t>=5.5){const d=eIn(prog(t,5.5,6));p=lerpV(p,[-.5,.5,1.1],d);g=lerpV(g,[-.5,.4,-1.5],d);} // mergulho pela porta
+  cam(p,g);
+  const out=eIn(prog(t,5.5,5.85));
+  NAME.forEach((sp,i)=>{const a=3+i*.22,q=prog(t,a,a+.35);
+    sp.style.transform=`translateY(${(1-eBack(q))*160-out*260}px)`;sp.style.opacity=clamp(q*3)*(1-out);});
+  show(nameEl,1);
+}
+function sConcept(t){
+  updateLogo(t);
+  if(t<8){ // travelling rente ao chao ao longo das paredes
+    const q=prog(t,6,8);cam([lerp(9,-9,q),1.1,9.5],[lerp(2,-2,q),.3,0]);
+    const p=prog(t,6,8),x=.7*(4*Math.pow(p-.5,3)+.5)+.3*p,sp=8.4*Math.pow(p-.5,2)+.3;
+    show($('arq'),1,`translateX(${lerp(1900,-1900,x)}px)`,`blur(${Math.max(0,(sp-.5)*5)}px)`);
+  }else{ // planta vista de cima, girando
+    const q=prog(t,8,10);let az=lerp(0,.8,q);
+    if(t>=9.7)az+=eIn(prog(t,9.7,10))*1.8; // whip pan
+    camera.setViewOffset(VW,VH,-420*VS,-60*VS,VW,VH); // empurra o logo para a direita/cima na tela, texto fica livre embaixo a esquerda
+    cam(sph(lerp(30,22,eOut(q)),lerp(.25,.5,q),az),[0,0,0]);
+    word($('inst'),t,8,10,'left');
+  }
+}
+function sTower(t){
+  const w=updateLogo(t),b=Math.min(2,Math.floor((t-10)/2)),q=prog(t,10+b*2,12+b*2);
+  if(b===0){const g=[0,w/2,0];cam(sph(lerp(9,11,eOut(q)),lerp(1.35,1.15,q),lerp(-.6,-.2,q),g),g);}
+  else if(b===1){const g=[0,w/2,0];cam(sph(lerp(7,9,eOut(q)),lerp(1.3,.95,q),lerp(2,2.6,q),g),g);}
+  else{const e=eInOut(q),g=[0,3,0];cam(sph(lerp(11,21,e),lerp(1.1,1.2,e),lerp(.6,.1,e),g),g);} // recua enquanto explode
+}
+function sDrop(t){
+  updateLogo(t);
+  const b=Math.min(2,Math.floor((t-16)/2)),q=prog(t,16+b*2,18+b*2),g=[0,.5,0];
+  const az=.1-1.6*b-1.6*eOut(q),pol=[1,.55,1.15][b],r=b===0?lerp(21,11,eOut(prog(t,16,16.6))):[11,13,9][b];
+  cam(sph(r,pol,az,g),g);
+}
+const PRE=[
+  {p:[0,16,0],g:[0,0,0],up:[0,0,-1]},   // planta
+  {p:[0,.6,9],g:[0,.5,0]},              // frontal rasante
+  {p:[7,7,7],g:[0,.3,0]},               // isometrica
+  {p:[-.2,2.4,4],g:[-1,.6,.9]},         // close da porta
+  {p:[5,.2,4],g:[0,1,0]},               // contra-plongee na quina
+  {p:[-7,6,-6],g:[0,.3,0]},             // isometrica posterior
+  {p:[-.4,2.5,-1.8],g:[-.5,0,.4]},      // dentro do comodo de cima, olhando a porta
+  {p:[0,22,0],g:[0,0,0]},               // planta girando
+];
+function sCuts(t){
+  updateLogo(t);
+  const k=Math.min(7,Math.floor((t-22)*2)),q=frac((t-22)*2),P=PRE[k],z=lerp(1.25,1,eOut(q));
+  cam(P.g.map((v,i)=>v+(P.p[i]-v)*z),P.g,k===7?[Math.sin(q*2),0,-Math.cos(q*2)]:P.up);
+  CW.forEach((el,i)=>word(el,t,22+i,23+i,i<3?'scale':'up'));
+}
+function sEnd(t){
+  updateLogo(t);
+  let p,g;
+  if(t<27.5){const e=eOut(prog(t,26,27.5));g=[0,.5,0];p=sph(lerp(15,11,e),lerp(.9,.95,e),lerp(.9,-.3,e),g);}
+  else{const e=eInOut(prog(t,27.5,28));g=lerpV([0,.5,0],[0,0,0],e);p=sph(lerp(11,32.6,e),lerp(.95,1e-4,e),lerp(-.3,0,e),g);}
+  cam(p,g); // a 32.6 de altura o disco de 12 unidades ocupa 480 px, igual ao SVG
+  if(t>=28){const m=eOut(prog(t,28.3,29.1));
+    show($('final'),1,`translateY(${-130*m}px) scale(${lerp(1,.8,m)})`);
+    word($('fname'),t,28.6,31,'up');word($('ftag'),t,29,31,'up');}
+}
+
+const SCENES=[
+  {a:0,b:2,label:'00 / ABERTURA',fn:sIntro},
+  {a:2,b:6,label:'01 / MARCA',fn:sBirth},
+  {a:6,b:10,label:'02 / CONCEITO',fn:sConcept},
+  {a:10,b:16,label:'03 / VOLUME',fn:sTower},
+  {a:16,b:22,label:'04 / RITMO',fn:sDrop},
+  {a:22,b:26,label:'05 / DETALHES',fn:sCuts},
+  {a:26,b:30,label:'06 / ASSINATURA',fn:sEnd},
+];
+SCENES.forEach((s,i)=>{console.assert(s.a%2===0,'cena fora do compasso',s);console.assert(s.a===(i?SCENES[i-1].b:0),'buraco na timeline',s);});
+console.assert(SCENES.at(-1).b===30,'timeline nao fecha em 30 s');
+
+const CUTS=[[2,.3],[6,.85],[8,.5],[10,.6],[12,.4],[14,.4],[16,1],[18,.5],[20,.5],[22,.6],[22.5,.4],[23,.4],[23.5,.4],[24,.4],[24.5,.4],[25,.4],[25.5,.4],[26,.9],[28,1]];
+const flashV=t=>CUTS.reduce((m,[c,s])=>t>=c?Math.max(m,s*Math.exp(-(t-c)*9)):m,0);
+const WHIPS=[[5.5,6],[9.7,10],[15,16.4],[18,18.3],[20,20.3]];
+
+const flashEl=$('flash'),hudEl=$('hud'),hTR=$('hTR'),hBL=$('hBL'),hBR=$('hBR'),hBar=$('hBar');
+const pad2=n=>String(n).padStart(2,'0');
+function render(t){
+  T=t;
+  for(const el of TXT)el.style.opacity=0;
+  grid.scale.set(1,1,1);axes.scale.setScalar(1);camera.clearViewOffset();
+  logo.visible=t<28; // a partir de 28 s o SVG original assume
+  shakeA=t>=27.5?0:(t>=16&&t<26?.06*beatPulse(t,9):0)+hit(t,16,.45)+hit(t,26,.3)+hit(t,6,.12);
+  const sc=SCENES.find(s=>t>=s.a&&t<s.b)||SCENES.at(-1);
+  sc.fn(t);
+  const fl=flashV(t);flashEl.style.opacity=fl;
+  rgb.uniforms.amount.value=(t>=28?0:.0007+(t>=16&&t<26?.0045:.0015)*beatPulse(t,10))+fl*.008;
+  bloom.strength=.45+fl*.8;
+  setDamp(WHIPS.some(([a,b])=>t>=a&&t<b)?.82:.5);
+  hudEl.style.opacity=prog(t,.5,1)*(1-prog(t,27.6,27.9));
+  hTR.textContent=sc.label;
+  const b=Math.floor(t*2);
+  hBL.textContent=`BAR ${pad2(Math.floor(b/4)+1)}  ·  BEAT ${b%4+1}  ·  120 BPM`;
+  hBR.textContent=`00:${pad2(Math.floor(t))}:${pad2(Math.floor(frac(t)*30))}`;
+  hBar.style.width=t/30*100+'%';
+  composer.render();
+}
+
+// ---------- audio (tudo sintetizado, agendado no AudioContext; o audio e o relogio mestre)
+function startAudio(off){
+  if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: toca mesmo com a chave de silencioso ligada
+  const ac=new AudioContext(),t0=ac.currentTime+.15-off,at=s=>t0+s;
+  const bus=ac.createGain(),lp=ac.createBiquadFilter(),comp=ac.createDynamicsCompressor(),master=ac.createGain();
+  lp.type='lowpass';comp.threshold.value=-14;comp.ratio.value=4;comp.knee.value=10;
+  bus.connect(lp).connect(comp).connect(master).connect(ac.destination);
+  lp.frequency.setValueAtTime(260,at(0));lp.frequency.linearRampToValueAtTime(900,at(1.95));lp.frequency.setValueAtTime(20000,at(2));
+  master.gain.setValueAtTime(.9,at(0));master.gain.setValueAtTime(.9,at(29));master.gain.linearRampToValueAtTime(0,at(30));
+  const rv=ac.createConvolver(),rvG=ac.createGain();
+  {const L=ac.sampleRate*2.6|0,b=ac.createBuffer(2,L,ac.sampleRate);
+   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3);}rv.buffer=b;}
+  rvG.gain.value=.4;rv.connect(rvG).connect(comp);
+  const NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+
+  const env=(g,T,peak,dec,att=.002)=>{g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(peak,T+att);g.gain.exponentialRampToValueAtTime(.0001,T+dec);};
+  const osc=(type,f)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;return o;};
+  const nz=(T,dur,type,f,q,g,wet=0,f2=0,att=.002)=>{const s=ac.createBufferSource();s.buffer=NB;s.loop=true;
+    const fl=ac.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,T);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,T+dur);
+    const v=ac.createGain();env(v,T,g,dur,att);s.connect(fl).connect(v).connect(bus);if(wet)v.connect(rv);s.start(T);s.stop(T+dur+.02);};
+  const kick=(T,g=1)=>{const o=osc('sine',160),v=ac.createGain();o.frequency.setValueAtTime(160,T);o.frequency.exponentialRampToValueAtTime(42,T+.12);
+    env(v,T,g,.42);o.connect(v).connect(bus);o.start(T);o.stop(T+.45);};
+  const hat=(T,g=.16)=>nz(T,.05,'highpass',7500,.7,g);
+  const clap=T=>nz(T,.2,'bandpass',1500,.9,.55,1);
+  const snare=(T,g)=>nz(T,.12,'bandpass',1900,.8,g);
+  const bass=(T,f,g=.3,d=.22)=>{const o=osc('sawtooth',f),fl=ac.createBiquadFilter(),v=ac.createGain();fl.type='lowpass';fl.Q.value=6;
+    fl.frequency.setValueAtTime(1500,T);fl.frequency.exponentialRampToValueAtTime(160,T+d);env(v,T,g,d,.008);
+    o.connect(fl).connect(v).connect(bus);o.start(T);o.stop(T+d+.02);};
+  const impact=(T,g=1)=>{const o=osc('sine',110),v=ac.createGain();o.frequency.setValueAtTime(110,T);o.frequency.exponentialRampToValueAtTime(28,T+1.2);
+    env(v,T,g,1.6);o.connect(v).connect(bus);v.connect(rv);o.start(T);o.stop(T+1.7);nz(T,1.5,'lowpass',1400,.5,g*.5,1,120);};
+  const riser=(T,d)=>{const s=ac.createBufferSource();s.buffer=NB;s.loop=true;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.Q.value=3;
+    fl.frequency.setValueAtTime(200,T);fl.frequency.exponentialRampToValueAtTime(8000,T+d);
+    const o=osc('sawtooth',110);o.frequency.setValueAtTime(110,T);o.frequency.exponentialRampToValueAtTime(880,T+d);const og=ac.createGain();og.gain.value=.12;
+    const v=ac.createGain();v.gain.setValueAtTime(.001,T);v.gain.exponentialRampToValueAtTime(.45,T+d-.03);v.gain.linearRampToValueAtTime(0,T+d);
+    s.connect(fl).connect(v);o.connect(og).connect(v);v.connect(bus);v.connect(rv);s.start(T);o.start(T);s.stop(T+d);o.stop(T+d);};
+  const whoosh=T=>nz(T,.45,'bandpass',300,2,.35,1,4000,.3);
+  const ping=T=>[880,1320].forEach((f,i)=>{const o=osc('sine',f),v=ac.createGain();env(v,T,.12/(i+1),1.8);o.connect(v).connect(bus);v.connect(rv);o.start(T);o.stop(T+1.9);});
+  const pad=(T,T1)=>[110,130.81,164.81,220].forEach(f=>[-7,7].forEach(dt=>{const o=osc('sawtooth',f),fl=ac.createBiquadFilter(),v=ac.createGain();
+    o.detune.value=dt;fl.type='lowpass';fl.frequency.value=1400;v.gain.setValueAtTime(.0001,T);v.gain.exponentialRampToValueAtTime(.045,T+.08);
+    v.gain.exponentialRampToValueAtTime(.0001,T1);o.connect(fl).connect(v).connect(bus);v.connect(rv);o.start(T);o.stop(T1+.05);}));
+
+  const ev=(s,fn)=>{if(s>=off-1e-3)fn(at(s));};
+  const inR=(s,...r)=>r.some(([a,b])=>s>=a&&s<b);
+  const ROOT=[55,43.65,65.41,49]; // Am F C G
+  for(let b=0;b<60;b++){
+    const s=b*.5,bi=b%4,R=ROOT[Math.floor(s/2)%4],drop=inR(s,[16,26]);
+    if(inR(s,[0,15.5],[16.5,26]))ev(s,T=>kick(T,.95));
+    if(inR(s,[22,26]))ev(s+.25,T=>kick(T,.6));
+    if(inR(s,[2,14],[16,26])){ev(s+.25,T=>hat(T));ev(s+.25,T=>bass(T,R));}
+    if(drop){ev(s+.125,T=>hat(T,.07));ev(s+.375,T=>hat(T,.07));ev(s+.375,T=>bass(T,R*2,.16,.12));}
+    if((bi===1||bi===3)&&inR(s,[6,14],[16,26]))ev(s,clap);
+  }
+  for(let i=0;i<12;i++)ev(14+i*.125,T=>snare(T,.08+i*.04));
+  for(let i=0;i<8;i++)ev(25+i*.125,T=>snare(T,.15+i*.05));
+  ev(14,T=>riser(T,2));
+  ev(16,T=>{impact(T,1);kick(T,1);});
+  ev(26,T=>{impact(T,.9);pad(T,at(30));});
+  ev(28,T=>{impact(T,.45);ping(T);});
+  [5.55,9.65].forEach(s=>ev(s,whoosh));
+  return {ac,t0};
+}
+
+// ---------- execucao
+const qs=new URLSearchParams(location.search);
+const off=clamp(parseFloat(qs.get('t'))||0,0,29.9); // ?t=12 comeca em 12 s
+if(qs.has('still'))$('start').remove(); // ?still mostra o quadro parado, sem audio (revisao)
+let ac=null,t0=0;
+const fullscreen=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
+$('start')?.addEventListener('click',e=>{e.currentTarget.remove();if(matchMedia('(pointer:coarse)').matches)fullscreen();({ac,t0}=startAudio(off));});
+// A area 1920x1080 cabe inteira na tela (texto + SVG final); o 3D cobre o resto. O FOV cresce
+// em telas mais altas que 16:9 para que a faixa 16:9 continue com 45 graus e o enquadramento nao mude.
+function fit(){
+  VW=innerWidth;VH=innerHeight;VS=Math.min(VW/W,VH/H);
+  stage.style.transform=`translate(-50%,-50%) scale(${VS})`;
+  const pr=Math.min(devicePixelRatio,Math.sqrt(W*H/(VW*VH))); // mesmo orcamento de pixels do 1920x1080 original
+  renderer.setPixelRatio(pr);renderer.setSize(VW,VH);
+  composer.setPixelRatio(pr);composer.setSize(VW,VH);
+  camera.aspect=VW/VH;camera.fov=2*Math.atan(Math.tan(Math.PI/8)*VH/(H*VS))*180/Math.PI;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')fullscreen();});
+addEventListener('dblclick',fullscreen);
+(function frame(){render(clamp(ac?ac.currentTime-t0:off,0,29.999));requestAnimationFrame(frame);})();
+</script>
+</body>
+</html>
